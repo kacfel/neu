@@ -31,7 +31,7 @@ public final class LegacyTextParser {
                     }
                     if (fmt == ChatFormatting.RESET) {
                         currentStyle = Style.EMPTY.withItalic(false);
-                    } else if (fmt.isColor()) {
+                   } else if (isColor(fmt)) {
                         currentStyle = Style.EMPTY.withColor(fmt).withItalic(false);
                     } else {
                         currentStyle = currentStyle.applyFormat(fmt);
