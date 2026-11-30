@@ -4,11 +4,13 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.neuskyblock.data.ProfileManager;
+import com.neuskyblock.data.api.PvConfig;
 import com.neuskyblock.pv.ProfileTab;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.network.chat.Component;
 
 import java.util.LinkedHashSet;
 import java.util.Locale;
@@ -46,6 +48,21 @@ public final class PvCommands {
         registerAlias(dispatcher, "neuprofile", ProfileTab.BASIC);
         registerAlias(dispatcher, "viewprofile", ProfileTab.BASIC);
         registerAlias(dispatcher, "cata", ProfileTab.DUNGEON);
+
+        dispatcher.register(ClientCommands.literal("pvkey")
+                .then(ClientCommands.argument("key", StringArgumentType.greedyString())
+                        .executes(ctx -> {
+                            String key = StringArgumentType.getString(ctx, "key").trim();
+                            if (PvConfig.setApiKey(key)) {
+                                ProfileManager.clearCache();
+                                ctx.getSource().sendFeedback(Component.literal("§a[NEU-PV] Hypixel API key saved."));
+                            } else {
+                                ctx.getSource().sendError(Component.literal("§c[NEU-PV] Failed to save config/neuskyblock.json."));
+                            }
+                            return 1;
+                        })
+                )
+        );
     }
 
     private static void registerAlias(CommandDispatcher<FabricClientCommandSource> dispatcher, String literal, ProfileTab tab) {
