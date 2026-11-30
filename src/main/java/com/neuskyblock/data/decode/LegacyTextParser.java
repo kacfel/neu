@@ -31,7 +31,7 @@ public final class LegacyTextParser {
                     }
                     if (fmt == ChatFormatting.RESET) {
                         currentStyle = Style.EMPTY.withItalic(false);
-                   } else if (isColor(fmt)) {
+                    } else if (isColor(fmt)) {
                         currentStyle = Style.EMPTY.withColor(fmt).withItalic(false);
                     } else {
                         currentStyle = currentStyle.applyFormat(fmt);
@@ -72,5 +72,15 @@ public final class LegacyTextParser {
             out.append(c);
         }
         return out.toString();
+    }
+
+    private static boolean isColor(ChatFormatting fmt) {
+        if (fmt == null) {
+            return false;
+        }
+        return switch (fmt) {
+            case OBFUSCATED, BOLD, STRIKETHROUGH, UNDERLINE, ITALIC, RESET -> false;
+            default -> true;
+        };
     }
 }
