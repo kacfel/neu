@@ -31,7 +31,6 @@ public final class LegacyItemMapper {
         ID_MAP.put(21, Items.LAPIS_ORE);
         ID_MAP.put(22, Items.LAPIS_BLOCK);
         ID_MAP.put(32, Items.DEAD_BUSH);
-        ID_MAP.put(35, Items.WHITE_WOOL);
         ID_MAP.put(37, Items.DANDELION);
         ID_MAP.put(38, Items.POPPY);
         ID_MAP.put(39, Items.BROWN_MUSHROOM);
@@ -205,7 +204,6 @@ public final class LegacyItemMapper {
         ID_MAP.put(420, Items.LEAD);
         ID_MAP.put(421, Items.NAME_TAG);
         ID_MAP.put(423, Items.MUTTON);
-        ID_MAP.put(425, Items.WHITE_BANNER);
     }
 
     private LegacyItemMapper() {}
@@ -213,21 +211,6 @@ public final class LegacyItemMapper {
     public static Item resolve(int legacyId, int damage) {
         if (legacyId == 351) {
             return switch (damage) {
-                case 1 -> Items.RED_DYE;
-                case 2 -> Items.GREEN_DYE;
-                case 3 -> Items.COCOA_BEANS;
-                case 4 -> Items.LAPIS_LAZULI;
-                case 5 -> Items.PURPLE_DYE;
-                case 6 -> Items.CYAN_DYE;
-                case 7 -> Items.LIGHT_GRAY_DYE;
-                case 8 -> Items.GRAY_DYE;
-                case 9 -> Items.PINK_DYE;
-                case 10 -> Items.LIME_DYE;
-                case 11 -> Items.YELLOW_DYE;
-                case 12 -> Items.LIGHT_BLUE_DYE;
-                case 13 -> Items.MAGENTA_DYE;
-                case 14 -> Items.ORANGE_DYE;
-                case 15 -> Items.BONE_MEAL;
                 default -> Items.INK_SAC;
             };
         }
