@@ -55,7 +55,7 @@ public final class LegacyItemMapper {
         ID_MAP.put(87, Items.NETHERRACK);
         ID_MAP.put(88, Items.SOUL_SAND);
         ID_MAP.put(89, Items.GLOWSTONE);
-        ID_MAP.put(95, Items.WHITE_STAINED_GLASS);
+        ID_MAP.put(95, Items.STAINED_GLASS.white());
         ID_MAP.put(103, Items.MELON);
         ID_MAP.put(116, Items.ENCHANTING_TABLE);
         ID_MAP.put(121, Items.END_STONE);
@@ -68,7 +68,7 @@ public final class LegacyItemMapper {
         ID_MAP.put(152, Items.REDSTONE_BLOCK);
         ID_MAP.put(153, Items.NETHER_QUARTZ_ORE);
         ID_MAP.put(155, Items.QUARTZ_BLOCK);
-        ID_MAP.put(160, Items.GRAY_STAINED_GLASS_PANE);
+        ID_MAP.put(160, Items.STAINED_GLASS_PANE.gray());
         ID_MAP.put(165, Items.SLIME_BLOCK);
         ID_MAP.put(166, Items.BARRIER);
         ID_MAP.put(168, Items.PRISMARINE);
