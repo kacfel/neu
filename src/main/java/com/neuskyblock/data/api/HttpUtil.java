@@ -28,19 +28,29 @@ public final class HttpUtil {
     }
 
     public static JsonObject getJson(String url) throws ApiException {
-        HttpRequest request = HttpRequest.newBuilder()
+        return getJson(url, null);
+    }
+
+    public static JsonObject getJson(String url, String apiKey) throws ApiException {
+        HttpRequest.Builder reqBuilder = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .timeout(Duration.ofSeconds(12))
                 .header("User-Agent", USER_AGENT)
                 .header("Accept", "application/json")
-                .GET()
-                .build();
+                .GET();
+
+        if (apiKey != null && !apiKey.isBlank()) {
+            reqBuilder.header("API-Key", apiKey.trim());
+        }
 
         try {
-            HttpResponse<String> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            HttpResponse<String> response = CLIENT.send(reqBuilder.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             int code = response.statusCode();
             String body = response.body() == null ? "" : response.body().trim();
 
+            if (code == 403 && apiKey != null && !apiKey.isBlank()) {
+                throw new ApiException(code, "Invalid or expired Hypixel API key. Update it with /pvkey <key>");
+            }
             if (code == 404) {
                 throw new ApiException(code, "Player not found or has no SkyBlock profiles.");
             }
