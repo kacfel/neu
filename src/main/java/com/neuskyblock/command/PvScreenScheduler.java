@@ -21,6 +21,6 @@ public final class PvScreenScheduler {
             return;
         }
         pending = null;
-        client.setScreen(new GuiProfileViewer(req.username(), req.profileName(), req.initialTab()));
+            client.gui.setScreen(new GuiProfileViewer(req.username(), req.profileName(), req.initialTab()));
     }
 }
