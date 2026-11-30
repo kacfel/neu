@@ -2,7 +2,9 @@ package com.neuskyblock.data;
 
 import com.neuskyblock.data.api.EliteBotClient;
 import com.neuskyblock.data.api.HttpUtil;
+import com.neuskyblock.data.api.HypixelV2Client;
 import com.neuskyblock.data.api.MojangUuidClient;
+import com.neuskyblock.data.api.PvConfig;
 import com.neuskyblock.data.api.SkyCryptV2Client;
 import com.neuskyblock.data.model.ProfileBundle;
 
@@ -29,6 +31,10 @@ public final class ProfileManager {
 
     private ProfileManager() {}
 
+    public static void clearCache() {
+        CACHE.clear();
+    }
+
     public static CompletableFuture<ProfileBundle> loadProfile(String username, boolean forceRefresh) {
         if (username == null || username.isBlank()) {
             return CompletableFuture.failedFuture(new IllegalArgumentException("Username cannot be empty."));
@@ -47,17 +53,20 @@ public final class ProfileManager {
             try {
                 MojangUuidClient.PlayerIdentity identity = MojangUuidClient.resolve(username.trim());
                 ProfileBundle bundle;
-                try {
-                    bundle = SkyCryptV2Client.fetch(identity);
-                } catch (HttpUtil.ApiException skyCryptError) {
-                    if (skyCryptError.statusCode == 404) {
-                        throw new RuntimeException(skyCryptError.getMessage(), skyCryptError);
-                    }
-                    // Fallback to EliteBot API when SkyCrypt is rate-limited / behind Cloudflare
+                if (PvConfig.hasApiKey()) {
+                    bundle = HypixelV2Client.fetch(identity);
+                } else {
                     try {
-                        bundle = EliteBotClient.fetch(identity);
-                    } catch (HttpUtil.ApiException fallbackError) {
-                        throw new RuntimeException(skyCryptError.getMessage(), skyCryptError);
+                        bundle = SkyCryptV2Client.fetch(identity);
+                    } catch (HttpUtil.ApiException skyCryptError) {
+                        if (skyCryptError.statusCode == 404) {
+                            throw new RuntimeException(skyCryptError.getMessage(), skyCryptError);
+                        }
+                        try {
+                            bundle = EliteBotClient.fetch(identity);
+                        } catch (HttpUtil.ApiException fallbackError) {
+                            throw new RuntimeException("Set your Hypixel API key using /pvkey <key>", skyCryptError);
+                        }
                     }
                 }
                 CACHE.put(k, bundle);
